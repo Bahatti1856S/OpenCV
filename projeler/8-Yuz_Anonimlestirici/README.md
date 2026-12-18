@@ -1,47 +1,35 @@
 # 8 - Yüz Anonimleştirici
 
-Webcam, resim ya da videodaki yüzleri DNN (Caffe SSD, `res10_300x300`) ile bulur. Yalnızca yüz bölgesini (ROI) anonimleştirir: bulanıklaştırır, pikselleştirir, siyaha boyar ya da emoji benzeri sarı bir elipsle kapatır. Ekranda yüz sayısı, FPS ve aktif mod yazar.
+Webcam, video ya da resimdeki yüzleri DNN modeli (Caffe SSD, `res10_300x300`) ile bulur. Sadece yüz bölgesini (ROI) gizler: bulanıklaştırır, pikselleştirir ya da siyaha boyar. Ekranda yüz sayısı, FPS ve mod yazar.
 
-Model dosyaları kopyalanmaz. Betik `501/Yuz_Algilama/` klasöründeki `deploy.prototxt.txt` ve `res10_300x300_ssd_iter_140000.caffemodel` dosyalarını kendi konumuna göre bulur.
+Model dosyaları `501/Yuz_Algilama/` klasöründen okunur (`deploy.prototxt.txt`, `res10_300x300_ssd_iter_140000.caffemodel`). Betik kendi klasöründen çalıştırılmalı (PyCharm böyle çalıştırır).
 
-## Çalıştırma
+## Ayarlar
 
-```bash
-# Webcam (varsayılan)
-python yuz_anonimlestirici.py
+Ayarlar dosyanın başındaki değişkenlerden değiştirilir:
 
-# Resim, piksel modu, sonucu kaydet
-python yuz_anonimlestirici.py --kaynak ../../images/kadin.jpg --mod piksel --kaydet sonuc.jpg
-
-# Video, siyah mod, işlenmiş videoyu mp4v olarak kaydet
-python yuz_anonimlestirici.py --kaynak ../../videos/man_speak.mp4 --mod siyah --kaydet cikti.mp4
-
-# Pencere açmadan otomatik test (çıktılar cikti/ klasörüne)
-python yuz_anonimlestirici.py --test
-```
-
-| Parametre | Açıklama |
+| Ayar | Açıklama |
 |---|---|
-| `--kaynak` | `0` webcam (varsayılan), resim yolu ya da video yolu |
-| `--mod` | `bulanik` (varsayılan), `piksel`, `siyah`, `emoji` |
-| `--esik` | Güven eşiği, varsayılan `0.5` |
-| `--kaydet` | Çıktı dosyası: resimde işlenmiş resim, videoda işlenmiş video |
-| `--test` | Pencere açmadan resimler ve `man_speak.mp4` üzerinde test eder |
+| `KAYNAK` | `0` webcam, `"../../videos/man_speak.mp4"` gibi video yolu ya da `"../../images/kadin.jpg"` gibi resim yolu |
+| `MOD` | `1` bulanık, `2` piksel, `3` siyah |
+| `ESIK` | Güven eşiği, varsayılan `0.5` |
+| `KAYDET` | `True` ise resimde `anonim.jpg`, video/webcam'de `anonim.mp4` kaydedilir |
 
-## Tuşlar
+Resim kaynağında sonuç bir kez gösterilir, herhangi bir tuşla kapanır.
+
+## Tuşlar (video / webcam)
 
 | Tuş | İşlev |
 |---|---|
-| `1` / `2` / `3` / `4` | Modu değiştir: bulanik / piksel / siyah / emoji |
-| `d` | Yüz kutularını ve skorları göster/gizle |
-| `s` | Anlık görüntüyü `cikti/` klasörüne kaydet |
+| `1` / `2` / `3` | Modu değiştir: bulanık / piksel / siyah |
+| `c` | Anlık görüntüyü `kayit_1.jpg`, `kayit_2.jpg` ... olarak kaydet |
 | `ESC` | Çıkış |
 
-## Kullanılan dersler ve teknikler
+## Kullanılan dersler
 
-- `501/Yuz_Algilama/DNN_Yuz_Tanima.py`: `readNetFromCaffe`, `blobFromImage`, güven skoru ile yüz tespiti
-- `301/3-Ilgilenlen_Alan.py`: ROI kesme ve geri yapıştırma, `cv.resize` (pikselleştirme: küçült, sonra `INTER_NEAREST` ile büyüt)
-- `301/8-Gauss_Duzlestirme_Filtresi.py`: `cv.GaussianBlur`; çekirdek boyutu yüz boyutuyla orantılı
-- `201/14-Video_Okuma_Yazma_2.py`: `VideoCapture` döngüsü, tuşla mod değiştirme, `VideoWriter` (mp4v)
+- `501/Yuz_Algilama/DNN_Yuz_Tanima.py`: `readNetFromCaffe`, `blobFromImage`, güven skoru, `getPerfProfile` ile FPS
+- `301/3-Ilgilenlen_Alan.py`: ROI kesme ve geri yapıştırma, `cv.resize` (piksel modu: 8x8'e küçült, sonra eski boyuta büyüt)
+- `301/8-Gauss_Duzlestirme_Filtresi.py`: `cv.GaussianBlur`, çekirdek boyutu yüz genişliğine göre
+- `201/14-Video_Okuma_Yazma_2.py` ve `201/10-Video_Okuma_Yazma.py`: video döngüsü, tuşla mod değiştirme, `VideoWriter`
 
-Not: Model insan yüzü için eğitilmiştir, ama `0.5` eşiğinde bazı köpek yüzlerini de yüz sayabilir. Eşiği yükseltmek için `--esik` kullanın.
+Not: Model insan yüzü için eğitildi, ama `0.5` eşiğinde bazı köpek yüzlerini de yüz sayabilir. Gerekirse `ESIK` değerini yükseltin.

@@ -1,33 +1,31 @@
 # 3 - QR Okuyucu
 
-Webcam, resim veya video üzerinden QR kodları okuyan küçük bir OpenCV projesi.
+Kamera, resim veya video üzerinden QR kod okuyan küçük bir OpenCV projesi.
 
 ## Ne yapar?
-- `cv.QRCodeDetector` ile kareyi tarar. Önce `detectAndDecodeMulti` ile birden fazla kodu okumayı dener. Olmazsa tek kod için `detectAndDecode` kullanır.
-- Her QR kodun etrafına çokgen çizer, çözülen metni kodun üstüne yazar. Okunamayan kod kırmızı, okunan kod yeşil çizilir.
-- Veri `http://`, `https://` veya `www.` ile başlıyorsa `URL:` etiketi koyar.
-- Canlı modda (webcam/video) FPS gösterir.
-- Daha önce görülmemiş her veriyi konsola yazar ve `okunanlar.csv` dosyasına (`zaman, veri`) ekler. Aynı veri oturum içinde tekrar yazılmaz.
+- `cv.QRCodeDetector` ve `detectAndDecode` ile karedeki QR kodu bulur ve içindeki veriyi okur (tek kod).
+- Kodun etrafına `drawContours` ile çerçeve çizer, veriyi kodun üstüne yazar (40 karakterden uzunsa kesilir). Okunan kod yeşil, bulunup okunamayan kod kırmızı çizilir.
+- Daha önce görülmemiş her veriyi konsola yazar ve `okunanlar.txt` dosyasına sıra numarasıyla ekler. Aynı veri tekrar yazılmaz.
+
+## Ayarlar
+Ayarlar dosyanın başındaki değişkenlerle değiştirilir:
+- `KAYNAK = 0` : dahili kamera. Resim için `"../../images/qr.png"`, video için `"../../videos/x.mp4"` yazılabilir. `.png` veya `.jpg` ile biterse resim modu çalışır, sonuç gösterilir ve bir tuşa basılması beklenir.
+- `DOSYA = "okunanlar.txt"` : okunan verilerin yazıldığı dosya.
 
 ## Çalıştırma
+Script kendi klasöründen çalıştırılır (yollar göreli):
 ```bash
-# Repo kökünden ya da proje klasöründen çalışır (yollar script dosyasına göre çözülür)
-python qr_okuyucu.py                               # webcam (varsayılan, --kaynak 0)
-python qr_okuyucu.py --kaynak ../../images/qr.png  # resim: sonucu gösterir, tuş bekler
-python qr_okuyucu.py --kaynak video.mp4            # video dosyası
-python qr_okuyucu.py --test                        # pencere açmadan images/qr.png testi
+cd projeler/3-QR_Okuyucu
+python qr_okuyucu.py
 ```
-`--test` modu `images/qr.png` resminde en az bir kodun çözüldüğünü doğrular. İşaretli resmi `cikti/` klasörüne, veriyi CSV'ye yazar ve sonunda `OK` basar.
 
-## Tuşlar
+## Tuşlar (kamera / video modu)
 | Tuş | İşlev |
 |-----|-------|
-| `s` | Anlık görüntüyü `cikti/` klasörüne kaydeder |
-| `c` | Görülenler listesini temizler (aynı kod tekrar kaydedilir) |
-| `ESC` | Çıkış (resim modunda `s` dışındaki her tuş çıkar) |
+| `c` | Anlık görüntüyü `kayit_1.png`, `kayit_2.png` ... olarak kaydeder |
+| `ESC` | Çıkış |
 
-## Kullanılan dersler / teknikler
-- `501/QR_Kodu_Algilama.py`: `QRCodeDetector`, `detectAndDecode`, gri tonlamaya çevirme.
-- `201/10-Video_Okuma_Yazma.py`, `201/14-Video_Okuma_Yazma_2.py`: `VideoCapture`, kare okuma döngüsü, `waitKey` ile tuş kontrolü (ESC=27).
-- `201/12-Geometrik_Sekiller_Cizme.py`: `polylines`, `rectangle`, `putText` ile çizim.
-- Ek olarak `argparse`, `csv`, `os.path` (yol çözme) kullanılır. Algılama ve çizim saf bir fonksiyonda toplanır: `qr_isle(frame) -> (frame, veri_listesi)`.
+## Kullanılan dersler
+- `501/QR_Kodu_Algilama.py`: `QRCodeDetector`, `detectAndDecode`, `drawContours` ile çerçeve çizme.
+- `201/10-Video_Okuma_Yazma.py`, `201/14-Video_Okuma_Yazma_2.py`: `VideoCapture`, kare okuma döngüsü, ESC ile çıkış.
+- `201/12-Geometrik_Sekiller_Cizme.py`: `putText` ile yazı yazma.

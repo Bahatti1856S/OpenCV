@@ -7,5 +7,7 @@ __pycache__/
 Thumbs.db
 
 # Proje ciktilari
-projeler/*/cikti/
-projeler/*/okunanlar.csv
+projeler/*/kayit_*
+projeler/*/olay_*
+projeler/*/anonim.*
+projeler/*/okunanlar.txt
