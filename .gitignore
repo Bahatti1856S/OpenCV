@@ -5,3 +5,7 @@ __pycache__/
 *$py.class
 .DS_Store
 Thumbs.db
+
+# Proje ciktilari
+projeler/*/cikti/
+projeler/*/okunanlar.csv
