@@ -141,13 +141,14 @@
 
 <!-- 2. İçerik -->
 <section class="slide">
-  <div class="head"><div class="kicker">İçerik</div><h1>Beş proje</h1></div>
+  <div class="head"><div class="kicker">İçerik</div><h1>Altı proje</h1></div>
   <ol class="toc">
     <li><span class="n">1</span><span class="t">Foto Editör</span><span class="d">Klavyeyle parlaklık, filtre ve efekt uygulayan düzenleyici</span></li>
     <li><span class="n">2</span><span class="t">QR Okuyucu</span><span class="d">Kamera, video veya resimden QR kod okuma ve kaydetme</span></li>
     <li><span class="n">3</span><span class="t">Güvenlik Kamerası</span><span class="d">Hareket algılama ve kişi görünce alarm, fotoğraf, video</span></li>
     <li><span class="n">4</span><span class="t">Sanal Arka Plan</span><span class="d">GrabCut ile kişiyi ayırıp arka planı değiştirme</span></li>
     <li><span class="n">5</span><span class="t">Yüz Anonimleştirici</span><span class="d">DNN ile yüz bulup bulanıklaştırma, pikselleştirme, karartma</span></li>
+    <li><span class="n">6</span><span class="t">Kafa Oyunu</span><span class="d">Kafayla oynanan oyun: yüz kutusuyla bombalardan kaçma</span></li>
   </ol>
   <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
 </section>
@@ -165,11 +166,11 @@
     <div class="card">
       <h2>Hazır DNN modelleri (Caffe)</h2>
       <p><b>MobileNetSSD</b>: nesne tespiti, Güvenlik Kamerası'nda <code>person</code> sınıfı için</p>
-      <p style="margin-top:8px"><b>res10_300x300 SSD</b>: yüz tespiti, Yüz Anonimleştirici'de</p>
+      <p style="margin-top:8px"><b>res10_300x300 SSD</b>: yüz tespiti, Yüz Anonimleştirici ve Kafa Oyunu'nda</p>
     </div>
     <div class="card">
       <h2>Ders temelli yaklaşım</h2>
-      <p>Projeler eğitimde <b>201–501 dersleri</b> boyunca öğrenilen yöntemlerle yazıldı. Her projenin README dosyası kullandığı dersleri listeler.</p>
+      <p>Projeler eğitimde <b>201–501 dersleri</b> boyunca öğrenilen yöntemlerle yazıldı. Her proje, ilgili ders dosyalarındaki fonksiyon ve kod yapısı kullanılarak yazıldı.</p>
     </div>
   </div>
   <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
@@ -177,7 +178,7 @@
 
 <!-- 4. Foto Editör (a) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 1 / 5</div><h1>Foto Editör</h1></div>
+  <div class="head"><div class="kicker">Proje 1 / 6</div><h1>Foto Editör</h1></div>
   <div class="cols">
     <div>
       <p class="lead">Klavyeyle kontrol edilen fotoğraf düzenleyici. Solda orijinal, sağda düzenlenmiş resim yan yana görünür.</p>
@@ -217,7 +218,7 @@
 
 <!-- 5. Foto Editör (b) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 1 / 5</div><h1>Foto Editör <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="head"><div class="kicker">Proje 1 / 6</div><h1>Foto Editör <span class="sub">– ekran görüntüleri</span></h1></div>
   <div class="g2">
     <figure><img src="gorseller/foto_karakalem.jpg" alt=""><figcaption><b>Karakalem (6):</b> gri resim, ters çevrilmiş bulanık hâline bölünür</figcaption></figure>
     <figure><img src="gorseller/foto_canny.jpg" alt=""><figcaption><b>Canny (4):</b> eşik değerleri 100 ve 300</figcaption></figure>
@@ -229,7 +230,7 @@
 
 <!-- 6. QR (a) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 2 / 5</div><h1>QR Okuyucu</h1></div>
+  <div class="head"><div class="kicker">Proje 2 / 6</div><h1>QR Okuyucu</h1></div>
   <div class="cols">
     <div>
       <p class="lead">Kamera, video veya resim üzerinden QR kod bulan ve içindeki veriyi okuyan uygulama.</p>
@@ -264,7 +265,7 @@
 
 <!-- 7. QR (b) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 2 / 5</div><h1>QR Okuyucu <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="head"><div class="kicker">Proje 2 / 6</div><h1>QR Okuyucu <span class="sub">– ekran görüntüleri</span></h1></div>
   <div style="display:grid; grid-template-columns: 440px 528px; gap: 48px; justify-content: center; align-items: start;">
     <figure><img src="gorseller/qr_resim.jpg" alt=""><figcaption><b>Resim modu:</b> <code>qr.png</code> okundu, çerçeve yeşil, veri kodun üstünde</figcaption></figure>
     <figure><img src="gorseller/qr_video.jpg" alt=""><figcaption><b>Video modu:</b> <code>qr.png</code> eğik yerleştirilmiş test videosu; altta okunan kod sayısı</figcaption></figure>
@@ -274,7 +275,7 @@
 
 <!-- 8. Güvenlik (a) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 3 / 5</div><h1>Güvenlik Kamerası</h1></div>
+  <div class="head"><div class="kicker">Proje 3 / 6</div><h1>Güvenlik Kamerası</h1></div>
   <div class="cols">
     <div>
       <p class="lead">Hareketi algılayan, kişi görünce alarm veren ve olayı kaydeden basit bir güvenlik kamerası.</p>
@@ -307,7 +308,7 @@
 
 <!-- 9. Güvenlik (b) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 3 / 5</div><h1>Güvenlik Kamerası <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="head"><div class="kicker">Proje 3 / 6</div><h1>Güvenlik Kamerası <span class="sub">– ekran görüntüleri</span></h1></div>
   <div class="g3">
     <figure><img src="gorseller/guvenlik_alarm.jpg" alt=""><figcaption><b>Alarm:</b> 4 kişi tespit edildi, skorlar kutuların üstünde</figcaption></figure>
     <figure><img src="gorseller/guvenlik_maske.jpg" alt=""><figcaption><b>Hareket maskesi:</b> aynı karenin MOG2 + açma sonucu</figcaption></figure>
@@ -324,7 +325,7 @@
 
 <!-- 10. Sanal Arka Plan (a) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 4 / 5</div><h1>Sanal Arka Plan</h1></div>
+  <div class="head"><div class="kicker">Proje 4 / 6</div><h1>Sanal Arka Plan</h1></div>
   <div class="cols">
     <div>
       <p class="lead">Resimdeki kişiyi GrabCut ile arka plandan ayırır ve arka planı dört farklı şekilde değiştirir.</p>
@@ -361,7 +362,7 @@
 
 <!-- 11. Sanal Arka Plan (b) -->
 <section class="slide">
-  <div class="head" style="margin-bottom:18px"><div class="kicker">Proje 4 / 5</div><h1>Sanal Arka Plan <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="head" style="margin-bottom:18px"><div class="kicker">Proje 4 / 6</div><h1>Sanal Arka Plan <span class="sub">– ekran görüntüleri</span></h1></div>
   <div class="g2" style="grid-template-columns: 400px 400px; gap: 10px 48px; justify-content: center;">
     <figure><img src="gorseller/sanal_1.jpg" alt=""><figcaption><b>1:</b> Yeni arka plan (<code>cicek.jpg</code>)</figcaption></figure>
     <figure><img src="gorseller/sanal_2.jpg" alt=""><figcaption><b>2:</b> Portre modu, arka plan bulanık</figcaption></figure>
@@ -373,7 +374,7 @@
 
 <!-- 12. Yüz (a) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 5 / 5</div><h1>Yüz Anonimleştirici</h1></div>
+  <div class="head"><div class="kicker">Proje 5 / 6</div><h1>Yüz Anonimleştirici</h1></div>
   <div class="cols">
     <div>
       <p class="lead">Webcam, video ya da resimdeki yüzleri DNN ile bulur ve yalnızca yüz bölgesini (ROI) gizler.</p>
@@ -409,7 +410,7 @@
 
 <!-- 13. Yüz (b) -->
 <section class="slide">
-  <div class="head"><div class="kicker">Proje 5 / 5</div><h1>Yüz Anonimleştirici <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="head"><div class="kicker">Proje 5 / 6</div><h1>Yüz Anonimleştirici <span class="sub">– ekran görüntüleri</span></h1></div>
   <div class="row3">
     <figure><img src="gorseller/yuz_video_bulanik.jpg" alt=""><figcaption><b>Video, mod 1:</b> <code>man_speak.mp4</code>, yüz bulanık</figcaption></figure>
     <figure><img src="gorseller/yuz_piksel.jpg" alt=""><figcaption><b>Resim, mod 2:</b> pikselleştirme</figcaption></figure>
@@ -418,10 +419,65 @@
   <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
 </section>
 
-<!-- 14. Sonuç -->
+<!-- 14. Kafa Oyunu (a) -->
+<section class="slide">
+  <div class="head"><div class="kicker">Proje 6 / 6</div><h1>Kafa Oyunu</h1></div>
+  <div class="cols">
+    <div>
+      <p class="lead">Webcam ile kafayla oynanan oyun. Ekrandaki yüz kutusu oyuncudur: kafanı oynatarak düşen bombalardan kaçar, altınları toplarsın.</p>
+      <ol class="steps">
+        <li>Kare aynalanır, 800 px genişliğe getirilir; res10 SSD modeliyle skoru en yüksek yüz bulunur.</li>
+        <li>Yeşil yüz kutusu oyuncudur; yukarıdan rastgele bomba (%80) ya da altın (%20) düşer.</li>
+        <li>Bomba kutuya değerse −1 can ve kırmızı çerçeve; altın +5 puan; kaçırılan her bomba +1 puan.</li>
+        <li>Seviye = <code>puan // 20 + 1</code>; seviye arttıkça nesneler hızlanır ve daha sık düşer.</li>
+        <li>Yüz bulunamazsa nesneler durur. Can bitince oyun biter, skor <code>skorlar.txt</code>'ye eklenir.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="card">
+        <h2>OpenCV fonksiyonları</h2>
+        <div class="chips">
+          <span class="chip">dnn.readNetFromCaffe</span><span class="chip">blobFromImage</span><span class="chip">flip</span>
+          <span class="chip">resize</span><span class="chip">rectangle</span><span class="chip">circle</span>
+          <span class="chip">line</span><span class="chip">putText</span><span class="chip">imwrite</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tuşlar</h2>
+        <table class="keys">
+          <tr><td><kbd>SPACE</kbd></td><td>Başlangıç ekranından oyunu başlat</td></tr>
+          <tr><td><kbd>r</kbd></td><td>Oyun bitince tekrar oyna</td></tr>
+          <tr><td><kbd>c</kbd></td><td>Anlık görüntüyü <code>kayit_N.jpg</code> kaydet</td></tr>
+          <tr><td><kbd>ESC</kbd></td><td>Çıkış</td></tr>
+        </table>
+      </div>
+      <div class="note"><b>Durumlar:</b> başlangıç → oyun → bitti. Rekor, program açık kaldığı sürece tutulur.</div>
+    </div>
+  </div>
+  <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
+</section>
+
+<!-- 15. Kafa Oyunu (b) -->
+<section class="slide">
+  <div class="head"><div class="kicker">Proje 6 / 6</div><h1>Kafa Oyunu <span class="sub">– ekran görüntüleri</span></h1></div>
+  <div class="g3">
+    <figure><img src="gorseller/oyun_baslangic.jpg" alt=""><figcaption><b>Başlangıç:</b> kurallar ve “Yuz bulundu”; <kbd>SPACE</kbd> ile başlar</figcaption></figure>
+    <figure><img src="gorseller/oyun_oyun.jpg" alt=""><figcaption><b>Oyun:</b> bomba çarptı, kırmızı çerçeve ve 2 can; sağda altın</figcaption></figure>
+    <figure><img src="gorseller/oyun_bitti.jpg" alt=""><figcaption><b>Oyun bitti:</b> puan ve rekor; <kbd>R</kbd> tekrar, <kbd>ESC</kbd> çıkış</figcaption></figure>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">3</div><div class="l">başlangıç canı</div></div>
+    <div class="stat"><div class="v">+1 / +5</div><div class="l">kaçırılan bomba / toplanan altın</div></div>
+    <div class="stat"><div class="v">20</div><div class="l">puanda bir seviye atlanır</div></div>
+    <div class="stat"><div class="v">30 → 8</div><div class="l">nesne düşme aralığı (kare)</div></div>
+  </div>
+  <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
+</section>
+
+<!-- 16. Sonuç -->
 <section class="slide">
   <div class="head"><div class="kicker">Sonuç</div><h1>Öğrenilenler</h1></div>
-  <p class="lead" style="margin-bottom:28px">Beş proje, derslerde görülen temel yöntemleri gerçek kullanım senaryolarında bir araya getirdi.</p>
+  <p class="lead" style="margin-bottom:28px">Altı proje, derslerde görülen temel yöntemleri gerçek kullanım senaryolarında bir araya getirdi.</p>
   <ul class="learn">
     <li>Renk uzayları ve gri dönüşüm</li>
     <li>Filtreler: Gauss, bilateral, Sobel, keskinleştirme</li>
@@ -431,11 +487,12 @@
     <li>GrabCut ile segmentasyon ve alfa harmanlama</li>
     <li>DNN ile nesne ve yüz tespiti</li>
     <li>Video okuma ve yazma, klavye kontrolü</li>
+    <li>Gerçek zamanlı etkileşim ve oyun döngüsü</li>
   </ul>
   <div class="footer">OpenCV ile Görüntü İşleme Projeleri</div>
 </section>
 
-<!-- 15. Teşekkürler -->
+<!-- 17. Teşekkürler -->
 <section class="slide end">
   <h1>Teşekkürler</h1>
   <p>Bahattin Conkara · Akdeniz Üniversitesi TBMYO – Bilgisayar Programcılığı</p>
