@@ -67,9 +67,6 @@ bilateral = 0
 mod = 0
 sayac = 1
 
-print("1-6: mod  w/s: parlaklik  e/d: kontrast  b: bulaniklik  k: keskinlestirme")
-print("f: bilateral  h: histogram  r: sifirla  c: kaydet  ESC: cikis")
-
 while True:
     sonuc = uygula(src, parlaklik, kontrast, bulaniklik, keskin, bilateral, mod)
 
@@ -79,7 +76,20 @@ while True:
     yazi = "keskin:%d bilateral:%d" % (keskin, bilateral)
     cv.putText(goster, yazi, (10, 60), cv.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
-    cv.imshow("Foto Editor", np.hstack([src, goster]))
+    ust = np.hstack([src, goster])
+    y = ust.shape[0]
+    pencere = np.zeros((y + 130, ust.shape[1], 3), np.uint8)
+    pencere[0:y, :] = ust
+    cv.putText(pencere, "1-6: Mod", (10, y + 35), cv.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+    for i in range(6):
+        renk = (255, 255, 255)
+        if i == mod:
+            renk = (0, 255, 0)
+        cv.putText(pencere, str(i + 1) + " " + mod_adlari[i], (130 + i * 160, y + 35), cv.FONT_HERSHEY_SIMPLEX, 0.6, renk, 2)
+    cv.putText(pencere, "W/S: Parlaklik   E/D: Kontrast   B: Bulaniklik   K: Keskinlestirme   F: Bilateral", (10, y + 75), cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+    cv.putText(pencere, "H: Histogram   R: Sifirla   C: Kaydet   ESC: Cikis", (10, y + 115), cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+
+    cv.imshow("Foto Editor", pencere)
 
     k = cv.waitKey(0) & 0xff
     if k == 27:
