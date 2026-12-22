@@ -318,24 +318,6 @@ Oyunun üç ekranı var: başlangıç, oyun ve oyun bitti. Rekor program açık 
 
 ---
 
-## Klasör yapısı
-
-```
-opencv/
-├── projeler/
-│   ├── 1-Foto_Editor/foto_editor.py
-│   ├── 2-QR_Okuyucu/qr_okuyucu.py
-│   ├── 3-Guvenlik_Kamerasi/guvenlik_kamerasi.py
-│   ├── 4-Sanal_Arka_Plan/sanal_arka_plan.py
-│   ├── 5-Yuz_Anonimlestirici/yuz_anonimlestirici.py
-│   └── 6-Kafa_Oyunu/kafa_oyunu.py
-├── images/          örnek resimler
-├── videos/          örnek videolar
-├── sunum/           proje sunumu (HTML, PDF) ve ekran görüntüleri
-├── Sertifikalar/    kurs sertifikaları
-└── 201/ 301/ 401/ 501/   öğrenim dosyaları (501'de DNN modelleri de var)
-```
-
 ## Sunum
 
 Projelerin anlatıldığı sunum: [sunum/OpenCV_Projeler_Sunumu.pdf](sunum/OpenCV_Projeler_Sunumu.pdf)
