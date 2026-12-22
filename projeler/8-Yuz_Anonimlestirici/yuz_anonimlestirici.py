@@ -1,17 +1,13 @@
-# Yüz Anonimleştirici: DNN ile yüzü bul, yüz bölgesini (ROI) bulanıklaştır / pikselleştir / karart
-
 import cv2 as cv
 
-# Ayarlar
-KAYNAK = 0  # 0 webcam, ya da "../../videos/man_speak.mp4", ya da resim yolu "../../images/kadin.jpg"
-MOD = 1  # 1 bulanik, 2 piksel, 3 siyah
-ESIK = 0.5  # Güven eşiği
-KAYDET = False  # True ise resimde "anonim.jpg", videoda "anonim.mp4" kaydedilir
+KAYNAK = 0
+MOD = 1
+ESIK = 0.5
+KAYDET = False
 
 model_bin = "../../501/Yuz_Algilama/res10_300x300_ssd_iter_140000.caffemodel"
 config_text = "../../501/Yuz_Algilama/deploy.prototxt.txt"
 
-# Önceden eğitilmiş DNN modelini yükle, OpenCV + CPU üzerinde çalıştır
 net = cv.dnn.readNetFromCaffe(config_text, model_bin)
 net.setPreferableBackend(cv.dnn.DNN_BACKEND_OPENCV)
 net.setPreferableTarget(cv.dnn.DNN_TARGET_CPU)
@@ -32,7 +28,6 @@ def yuz_gizle(image):
             right = int(detection[5] * w)
             bottom = int(detection[6] * h)
 
-            # Koordinatları resmin dışına taşırma
             if left < 0:
                 left = 0
             if top < 0:
@@ -44,25 +39,21 @@ def yuz_gizle(image):
             if right - left > 1 and bottom - top > 1:
                 sayi = sayi + 1
 
-                # Yüz bölgesini (ROI) kes
                 roi = image[top:bottom, left:right, :]
                 yw = right - left
                 yh = bottom - top
 
                 if MOD == 1:
-                    # Çekirdek boyutu yüz genişliğine göre, tek sayı olmalı
                     k = yw // 3
                     if k % 2 == 0:
                         k = k + 1
                     image[top:bottom, left:right, :] = cv.GaussianBlur(roi, (k, k), 0)
                 if MOD == 2:
-                    # 8x8'e küçült, sonra eski boyuta büyüt
                     kucuk = cv.resize(roi, (8, 8))
                     image[top:bottom, left:right, :] = cv.resize(kucuk, (yw, yh))
                 if MOD == 3:
                     cv.rectangle(image, (left, top), (right, bottom), (0, 0, 0), -1)
 
-    # Yüz sayısı ve FPS
     t, _ = net.getPerfProfile()
     fps = 1000 / (t * 1000 / cv.getTickFrequency())
     cv.putText(image, "Yuz: %d  FPS: %.2f  Mod: %d" % (sayi, fps, MOD), (10, 25),
@@ -70,7 +61,6 @@ def yuz_gizle(image):
     return image
 
 
-# Kaynak resim mi?
 resim = False
 if KAYNAK != 0:
     if KAYNAK[-4:] == ".jpg" or KAYNAK[-4:] == ".png":
@@ -96,13 +86,13 @@ else:
         out = cv.VideoWriter("anonim.mp4", cv.VideoWriter_fourcc('m', 'p', '4', 'v'),
                              fps_video, (int(width), int(height)), True)
 
-    n = 0  # Kayıt sayacı
+    n = 0
     while True:
         ret, frame = cap.read()
         if ret is False:
             break
         if KAYNAK == 0:
-            frame = cv.flip(frame, 1)  # Webcam'de ayna görüntüsü
+            frame = cv.flip(frame, 1)
 
         dst = yuz_gizle(frame)
         if out is not None:

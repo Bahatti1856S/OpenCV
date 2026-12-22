@@ -1,30 +1,29 @@
 import cv2 as cv
 import numpy as np
 
-# Ayarlar
-KAYNAK = 0  # 0 = dahili kamera, resim icin "../../images/qr.png", video icin "../../videos/x.mp4"
-DOSYA = "okunanlar.txt"  # okunan QR verileri bu dosyaya eklenir
+KAYNAK = 0
+DOSYA = "okunanlar.txt"
 
-qrcoder = cv.QRCodeDetector()  # QR kod dedektoru bir kez olusturuluyor
-gorulenler = []  # daha once okunan veriler (ayni veri tekrar yazilmasin)
+qrcoder = cv.QRCodeDetector()
+gorulenler = []
 
 
 def qr_bul(frame):
     gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
-    data, points, straight_qrcode = qrcoder.detectAndDecode(gray)  # QR kodu bul ve icindeki veriyi oku
+    data, points, straight_qrcode = qrcoder.detectAndDecode(gray)
 
     result = np.copy(frame)
-    if points is not None:  # QR kod bulunduysa ciz
+    if points is not None:
         if data != "":
-            renk = (0, 255, 0)  # okunduysa yesil
+            renk = (0, 255, 0)
             yazi = data
         else:
-            renk = (0, 0, 255)  # bulundu ama okunamadiysa kirmizi
+            renk = (0, 0, 255)
             yazi = "okunamadi"
-        if len(yazi) > 40:  # uzun veriyi kes
+        if len(yazi) > 40:
             yazi = yazi[:40] + "..."
 
-        cv.drawContours(result, [np.int32(points)], 0, renk, 2)  # QR kodun etrafina cerceve
+        cv.drawContours(result, [np.int32(points)], 0, renk, 2)
         x = int(points[0][0][0])
         y = int(points[0][0][1]) - 10
         if y < 20:
@@ -34,7 +33,7 @@ def qr_bul(frame):
 
 
 def kaydet(data):
-    if data != "" and data not in gorulenler:  # yeni veri geldiyse
+    if data != "" and data not in gorulenler:
         gorulenler.append(data)
         print("%d. QR kod: %s" % (len(gorulenler), data))
         with open(DOSYA, "a") as f:
@@ -42,7 +41,6 @@ def kaydet(data):
 
 
 if KAYNAK != 0 and (KAYNAK[-4:] == ".png" or KAYNAK[-4:] == ".jpg"):
-    # Resim modu
     src = cv.imread(KAYNAK)
     if src is None:
         print("Resim okunamadi:", KAYNAK)
@@ -55,12 +53,11 @@ if KAYNAK != 0 and (KAYNAK[-4:] == ".png" or KAYNAK[-4:] == ".jpg"):
         cv.waitKey(0)
         cv.destroyAllWindows()
 else:
-    # Kamera / video modu
     capture = cv.VideoCapture(KAYNAK)
-    sayac = 1  # kayit dosyalari icin sayac
+    sayac = 1
     while True:
         ret, frame = capture.read()
-        if ret != True:  # video bitti ya da kamera goruntu vermedi
+        if ret != True:
             break
 
         result, data = qr_bul(frame)
@@ -71,9 +68,9 @@ else:
         cv.imshow("QR Okuyucu", result)
 
         k = cv.waitKey(10) & 0xff
-        if k == 27:  # ESC ile cik
+        if k == 27:
             break
-        if k == ord('c'):  # anlik goruntuyu kaydet
+        if k == ord('c'):
             cv.imwrite("kayit_%d.png" % sayac, result)
             print("Kaydedildi: kayit_%d.png" % sayac)
             sayac = sayac + 1
