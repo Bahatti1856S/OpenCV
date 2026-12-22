@@ -22,33 +22,6 @@ Python ve OpenCV ile yaptığım altı küçük uygulama. Fotoğraf düzenlemede
 | 5 | Yüz Anonimleştirici | DNN ile yüzleri bulup bulanıklaştırır, pikselleştirir ya da karartır | [5-Yuz_Anonimlestirici](projeler/5-Yuz_Anonimlestirici) |
 | 6 | Kafa Oyunu | Webcam'de yüz kutusuyla düşen bombalardan kaçılan oyun | [6-Kafa_Oyunu](projeler/6-Kafa_Oyunu) |
 
-## Kurulum
-
-Python 3 gerekiyor. Kütüphaneler:
-
-```bash
-pip install opencv-python numpy matplotlib
-```
-
-Matplotlib sadece Foto Editör'deki histogram için kullanılıyor. Hazır DNN modelleri depoda var, ayrıca indirmeye gerek yok:
-
-- `501/Siniflandirma-Nesne_Tanima-Gercek_Zamanli_Nesne_Tanima/MobileNetSSD_deploy.*` (Güvenlik Kamerası, kişi tespiti)
-- `501/Yuz_Algilama/res10_300x300_ssd_iter_140000.caffemodel` ve `deploy.prototxt.txt` (Yüz Anonimleştirici ve Kafa Oyunu, yüz tespiti)
-
-Örnek resimler `images/`, örnek videolar `videos/` klasöründe.
-
-## Çalıştırma
-
-Dosya yolları göreli yazıldığı için (`../../images/...`, `../../501/...`) her script kendi klasöründen çalıştırılmalı:
-
-```bash
-cd projeler/1-Foto_Editor
-python foto_editor.py
-```
-
-PyCharm'da dosyaya sağ tıklayıp çalıştırınca çalışma klasörü zaten dosyanın klasörü oluyor.
-
-Ayarlar her dosyanın en üstündeki değişkenlerde (`KAYNAK`, `ESIK`, `RESIM` gibi). Kaynak değiştirmek için oradaki değeri değiştirmek yeterli. `KAYNAK = 0` webcam demek; yerine bir video ya da resim yolu yazılabilir. Programların kaydettiği dosyalar (`kayit_N.jpg` vb.) scriptin kendi klasörüne yazılır.
 
 ---
 
