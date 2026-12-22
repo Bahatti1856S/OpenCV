@@ -111,6 +111,11 @@
 
   .row3 { display: flex; gap: 32px; justify-content: center; }
   .row3 img { height: 305px; width: auto; }
+  .row3.tall img { height: 380px; }
+  .row3.tall figure, .g2.shots figure { width: min-content; }
+  .g2.shots { gap: 18px 32px; justify-items: center; }
+  .g2.shots img { height: 196px; width: auto; }
+  .g2.shots figcaption { margin-top: 6px; }
   .stats { display: flex; gap: 14px; margin-top: 40px; }
   .stat { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
   .stat .v { font-size: 26px; font-weight: 700; color: var(--accent); }
@@ -189,6 +194,7 @@
         <li>Mod seçilir: gri, histogram eşitleme, Canny, Sobel ya da karakalem.</li>
         <li>Geçerli ayarlar sonucun üstüne yazılır; <kbd>h</kbd> ile histogram çizilir.</li>
       </ol>
+      <div class="note"><b>Kontrol paneli:</b> resmin altındaki siyah panelde 6 mod ve tüm tuşlar yazılı; aktif mod yeşil görünür.</div>
     </div>
     <div>
       <div class="card">
@@ -219,7 +225,7 @@
 <!-- 5. Foto Editör (b) -->
 <section class="slide">
   <div class="head"><div class="kicker">Proje 1 / 6</div><h1>Foto Editör <span class="sub">– ekran görüntüleri</span></h1></div>
-  <div class="g2">
+  <div class="g2 shots">
     <figure><img src="gorseller/foto_karakalem.jpg" alt=""><figcaption><b>Karakalem (6):</b> gri resim, ters çevrilmiş bulanık hâline bölünür</figcaption></figure>
     <figure><img src="gorseller/foto_canny.jpg" alt=""><figcaption><b>Canny (4):</b> eşik değerleri 100 ve 300</figcaption></figure>
     <figure><img src="gorseller/foto_sobel.jpg" alt=""><figcaption><b>Sobel (5):</b> x ve y gradyanlarının toplamı</figcaption></figure>
@@ -385,6 +391,7 @@
         <li>Mod 1: Gauss bulanık (çekirdek ≈ yüz genişliği / 3); Mod 2: 8×8'e küçültüp büyütme; Mod 3: siyah kutu.</li>
         <li>Ekrana yüz sayısı, FPS ve mod yazılır; <code>KAYDET</code> açıksa <code>anonim.jpg</code> / <code>anonim.mp4</code>.</li>
       </ol>
+      <div class="note"><b>Kontrol paneli:</b> görüntünün altındaki siyah panelde modlar, tuşlar, kaynak ve eşik yazılı; aktif mod yeşil.</div>
     </div>
     <div>
       <div class="card">
@@ -411,8 +418,8 @@
 <!-- 13. Yüz (b) -->
 <section class="slide">
   <div class="head"><div class="kicker">Proje 5 / 6</div><h1>Yüz Anonimleştirici <span class="sub">– ekran görüntüleri</span></h1></div>
-  <div class="row3">
-    <figure><img src="gorseller/yuz_video_bulanik.jpg" alt=""><figcaption><b>Video, mod 1:</b> <code>man_speak.mp4</code>, yüz bulanık</figcaption></figure>
+  <div class="row3 tall">
+    <figure><img src="gorseller/yuz_video_bulanik.jpg" alt=""><figcaption><b>Video, mod 1:</b> <code>man_speak.mp4</code>, yüz bulanık; panelde 3 mod ve tuşlar</figcaption></figure>
     <figure><img src="gorseller/yuz_piksel.jpg" alt=""><figcaption><b>Resim, mod 2:</b> pikselleştirme</figcaption></figure>
     <figure><img src="gorseller/yuz_siyah.jpg" alt=""><figcaption><b>Resim, mod 3:</b> siyah kutu</figcaption></figure>
   </div>
